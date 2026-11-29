@@ -1,3 +1,9 @@
+spring:
+  datasource:
+    hikari:
+      minimum-idle: 0
+      max-lifetime: 240000        # menor que los 5 min de suspensión de Neon
+      connection-timeout: 30000   # aguanta el despertar de la base
 logging:
   level:
     root: INFO

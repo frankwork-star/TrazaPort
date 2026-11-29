@@ -41,7 +41,7 @@ class GlobalExceptionHandlerTest {
     @Test
     void validacion_devuelve422_conCodigoYErrores() throws Exception {
         mvc.perform(post("/validar").contentType(MediaType.APPLICATION_JSON).content("{\"nombre\":\"\"}"))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.codigo").value("VALIDACION_CAMPOS"))
                 .andExpect(jsonPath("$.errores[0].campo").value("nombre"));
     }
@@ -49,7 +49,7 @@ class GlobalExceptionHandlerTest {
     @Test
     void reglaDeNegocio_devuelveCodigoEstable() throws Exception {
         mvc.perform(get("/regla"))
-                .andExpect(status().isUnprocessableEntity())
+                .andExpect(status().isUnprocessableContent())
                 .andExpect(jsonPath("$.codigo").value("RN_PRUEBA"));
     }
 

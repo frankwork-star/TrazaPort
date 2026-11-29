@@ -48,11 +48,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 .toList();
 
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(
-                HttpStatus.UNPROCESSABLE_ENTITY, "Hay campos con valores inválidos.");
+                HttpStatus.UNPROCESSABLE_CONTENT, "Hay campos con valores inválidos.");
         pd.setTitle("Validación fallida");
         pd.setProperty("codigo", "VALIDACION_CAMPOS");
         pd.setProperty("errores", errores);
-        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).headers(headers).body(pd);
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT).headers(headers).body(pd);
     }
 
     /** Último recurso: nunca se filtran trazas ni detalles internos al cliente. */

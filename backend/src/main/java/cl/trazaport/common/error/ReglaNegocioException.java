@@ -12,7 +12,7 @@ public class ReglaNegocioException extends RuntimeException {
     private final HttpStatus status;
 
     public ReglaNegocioException(String codigo, String detalle) {
-        this(codigo, detalle, HttpStatus.UNPROCESSABLE_ENTITY);
+        this(codigo, detalle, HttpStatus.UNPROCESSABLE_CONTENT);
     }
 
     public ReglaNegocioException(String codigo, String detalle, HttpStatus status) {
