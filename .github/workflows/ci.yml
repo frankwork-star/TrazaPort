@@ -21,10 +21,8 @@ jobs:
       - name: Compilar y probar
         run: mvn -B verify
 
-  frontend:
+    frontend:
     runs-on: ubuntu-latest
-    # Se activa cuando exista el proyecto Angular (T-004)
-    if: ${{ hashFiles('frontend/package.json') != '' }}
     defaults:
       run:
         working-directory: frontend
@@ -37,4 +35,4 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
       - run: npm run build
-      - run: npm test -- --watch=false --browsers=ChromeHeadless   # [verificar] según el ejecutor de pruebas elegido
+      - run: npm test -- --no-watch
