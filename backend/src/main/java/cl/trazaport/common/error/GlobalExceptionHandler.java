@@ -8,11 +8,14 @@ import jakarta.servlet.http.HttpServletRequest;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -31,11 +34,27 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(ReglaNegocioException.class)
     public ResponseEntity<ProblemDetail> reglaNegocio(ReglaNegocioException ex, HttpServletRequest req) {
-        ProblemDetail pd = ProblemDetail.forStatusAndDetail(ex.getStatus(), ex.getMessage());
-        pd.setTitle("Regla de negocio no cumplida");
-        pd.setProperty("codigo", ex.getCodigo());
-        pd.setInstance(URI.create(req.getRequestURI()));
-        return ResponseEntity.status(ex.getStatus()).body(pd);
+        return problema(ex.getStatus(), "Regla de negocio no cumplida", ex.getMessage(), ex.getCodigo(), req);
+    }
+
+    /** @PreAuthorize lanza esto dentro de MVC; sin este manejador caería en el 500 genérico. */
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ProblemDetail> accesoDenegado(AccessDeniedException ex, HttpServletRequest req) {
+        return problema(HttpStatus.FORBIDDEN, "Acceso denegado",
+                "No tienes permiso para esta operación.", "ACCESO_DENEGADO", req);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ProblemDetail> noAutenticado(AuthenticationException ex, HttpServletRequest req) {
+        return problema(HttpStatus.UNAUTHORIZED, "No autenticado", "Debes iniciar sesión.",
+                "NO_AUTENTICADO", req);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ProblemDetail> integridad(DataIntegrityViolationException ex, HttpServletRequest req) {
+        log.warn("Violación de integridad en {}: {}", req.getRequestURI(), ex.getMostSpecificCause().getMessage());
+        return problema(HttpStatus.CONFLICT, "Conflicto de datos",
+                "La operación entra en conflicto con datos existentes.", "CONFLICTO_DATOS", req);
     }
 
     @Override
@@ -59,12 +78,17 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ProblemDetail> inesperado(Exception ex, HttpServletRequest req) {
         log.error("Error no controlado en {}", req.getRequestURI(), ex);
-        ProblemDetail pd = ProblemDetail.forStatusAndDetail(
-                HttpStatus.INTERNAL_SERVER_ERROR, "Ocurrió un error inesperado.");
-        pd.setTitle("Error interno");
-        pd.setProperty("codigo", "ERROR_INTERNO");
+        return problema(HttpStatus.INTERNAL_SERVER_ERROR, "Error interno",
+                "Ocurrió un error inesperado.", "ERROR_INTERNO", req);
+    }
+
+    private ResponseEntity<ProblemDetail> problema(HttpStatus status, String titulo, String detalle,
+            String codigo, HttpServletRequest req) {
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(status, detalle);
+        pd.setTitle(titulo);
+        pd.setProperty("codigo", codigo);
         pd.setInstance(URI.create(req.getRequestURI()));
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(pd);
+        return ResponseEntity.status(status).body(pd);
     }
 
     private Map<String, String> aMapa(FieldError fe) {
