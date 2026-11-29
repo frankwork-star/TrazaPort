@@ -1,4 +1,3 @@
-import { Observable } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -10,9 +9,11 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
+import { Observable } from 'rxjs';
 import { AuthStore } from '../../core/auth.store';
 import { mensajeError } from '../../core/errores';
-import { ROLES, Rol, Usuario } from '../../core/models';
+import { ClientesService } from '../../core/catalogos.service';
+import { Cliente, ROLES, Rol, Usuario } from '../../core/models';
 import { UsuariosService } from '../../core/usuarios.service';
 
 type Modo = { tipo: 'crear' } | { tipo: 'editar'; usuario: Usuario } | { tipo: 'password'; usuario: Usuario };
@@ -71,9 +72,13 @@ const passwordValida = Validators.pattern(/^(?=.*[A-Za-z])(?=.*\d).{12,64}$/);
             </mat-form-field>
             @if (form.controls.rol.value === 'CLIENTE') {
               <mat-form-field appearance="outline">
-                <mat-label>ID del cliente (UUID)</mat-label>
-                <input matInput formControlName="clienteId" />
-                <mat-hint>La pantalla de clientes llega en la épica 2.</mat-hint>
+                <mat-label>Cliente</mat-label>
+                <mat-select formControlName="clienteId">
+                  @for (c of clientes(); track c.id) {
+                    <mat-option [value]="c.id">{{ c.razonSocial }} ({{ c.rut }})</mat-option>
+                  }
+                </mat-select>
+                <mat-hint>Obligatorio para el rol CLIENTE.</mat-hint>
               </mat-form-field>
             }
           }
@@ -157,6 +162,8 @@ export class Usuarios implements OnInit {
   private readonly servicio = inject(UsuariosService);
   private readonly aviso = inject(MatSnackBar);
   private readonly fb = inject(FormBuilder);
+  private readonly clientesApi = inject(ClientesService);
+  protected readonly clientes = signal<Cliente[]>([]);
 
   protected readonly roles = ROLES;
   protected readonly columnas = ['email', 'nombre', 'rol', 'ultimoLogin', 'activo', 'acciones'];
@@ -179,6 +186,11 @@ export class Usuarios implements OnInit {
 
   ngOnInit(): void {
     this.cargar();
+    // Solo clientes activos para asociar a un usuario con rol CLIENTE.
+    this.clientesApi.listar('', true, 0, 100).subscribe({
+      next: (p) => this.clientes.set(p.content),
+      error: () => this.clientes.set([]),
+    });
   }
 
   protected cargar(): void {
@@ -224,7 +236,7 @@ export class Usuarios implements OnInit {
     const v = this.form.getRawValue();
     const clienteId = v.rol === 'CLIENTE' && v.clienteId.trim() ? v.clienteId.trim() : null;
 
-        const peticion: Observable<unknown> =
+    const peticion: Observable<unknown> =
       m.tipo === 'crear'
         ? this.servicio.crear({ email: v.email.trim(), nombreCompleto: v.nombreCompleto.trim(), rol: v.rol, clienteId, password: v.password })
         : m.tipo === 'editar'

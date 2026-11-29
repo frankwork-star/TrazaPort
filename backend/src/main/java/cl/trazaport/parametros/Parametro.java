@@ -24,4 +24,5 @@ public class Parametro {
     public String getClave() { return clave; }
     public String getValor() { return valor; }
     public String getDescripcion() { return descripcion; }
+    public void setValor(String valor) { this.valor = valor; }
 }
