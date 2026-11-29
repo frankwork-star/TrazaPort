@@ -1,2 +1,16 @@
-<h1>TrazaPort</h1>
-<p>API: {{ estado() }}</p>
+@if (auth.autenticado()) {
+  <mat-toolbar>
+    <span class="marca">TrazaPort</span>
+    <nav class="menu" aria-label="Principal">
+      @for (item of menu(); track item.ruta) {
+        <a mat-button [routerLink]="item.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: item.ruta === '/' }">
+          {{ item.etiqueta }}
+        </a>
+      }
+    </nav>
+    <span class="espacio"></span>
+    <span class="usuario">{{ auth.usuario()?.nombreCompleto }}</span>
+    <button mat-button type="button" (click)="salir()">Salir</button>
+  </mat-toolbar>
+}
+<router-outlet />
