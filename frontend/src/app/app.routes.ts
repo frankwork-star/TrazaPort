@@ -24,6 +24,21 @@ export const routes: Routes = [
       import('./features/documentos/documento-detalle').then((m) => m.DocumentoDetalleComponent),
   },
   {
+    path: 'recepciones',
+    canActivate: [roleGuard(...PERSONAL)],
+    loadComponent: () => import('./features/recepciones/recepciones').then((m) => m.Recepciones),
+  },
+  {
+    path: 'recepciones/nueva',
+    canActivate: [roleGuard('OPERADOR')],
+    loadComponent: () => import('./features/recepciones/recepcion-nueva').then((m) => m.RecepcionNueva),
+  },
+  {
+    path: 'recepciones/:id',
+    canActivate: [roleGuard(...PERSONAL)],
+    loadComponent: () => import('./features/recepciones/recepcion-detalle').then((m) => m.RecepcionDetalleComponent),
+  },
+  {
     path: 'contenedores',
     canActivate: [roleGuard(...PERSONAL, 'PORTERIA')],
     loadComponent: () => import('./features/contenedores/contenedores').then((m) => m.Contenedores),
