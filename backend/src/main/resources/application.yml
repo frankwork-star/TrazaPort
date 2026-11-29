@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: classpath:trazaport.yml
   application:
     name: trazaport
   main:

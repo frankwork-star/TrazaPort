@@ -1,0 +1,23 @@
+# Configuración propia. Se carga desde application.yml con:
+#   spring.config.import: classpath:trazaport.yml
+# Los valores secretos llegan SIEMPRE por variables de entorno (nunca al repositorio).
+trazaport:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-minutes: ${JWT_ACCESS_MINUTES:30}
+  refresh-hours: ${REFRESH_HOURS:12}
+  cookie-secure: ${COOKIE_SECURE:true}
+  cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+  admin-bootstrap:
+    email: ${ADMIN_BOOTSTRAP_EMAIL:}
+    password: ${ADMIN_BOOTSTRAP_PASSWORD:}
+
+spring:
+  data:
+    web:
+      pageable:
+        default-page-size: 20
+        max-page-size: 100
+
+server:
+  forward-headers-strategy: native
