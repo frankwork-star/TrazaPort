@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://TU-API.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://trazaport.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
