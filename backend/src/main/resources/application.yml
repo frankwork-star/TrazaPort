@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: trazaport
+  main:
+    lazy-initialization: true      # arranque más rápido en el plan gratuito de Render
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5         # Neon gratuito: pool pequeño
+      connection-timeout: 20000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate           # el esquema lo manda Flyway, nunca Hibernate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    access:
+      default: none                # Actuator cerrado salvo en dev (T-093)

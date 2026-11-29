@@ -1,0 +1,10 @@
+management:
+  endpoints:
+    access:
+      default: read-only
+    web:
+      exposure:
+        include: health
+logging:
+  level:
+    cl.trazaport: DEBUG
