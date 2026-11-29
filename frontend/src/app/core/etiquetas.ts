@@ -27,6 +27,20 @@ export const ETIQUETA_ESTADO: Record<string, string> = {
   PALLET: 'Pallet',
   CAJA: 'Caja',
   BULTO: 'Bulto',
+  INGRESO: 'Ingreso',
+  UBICACION: 'Ubicación',
+  REUBICACION: 'Reubicación',
+  DESCONSOLIDACION: 'Desconsolidación',
+  DIVISION: 'División',
+  REEMBALAJE: 'Reembalaje',
+  INSPECCION: 'Inspección',
+  RETENCION: 'Retención',
+  LIBERACION: 'Liberación',
+  PREPARACION: 'Preparación',
+  DESPACHO: 'Despacho',
+  TRASLADO_EXTERNO: 'Traslado externo',
+  AJUSTE: 'Ajuste',
+  INCIDENCIA: 'Incidencia',
 };
 
 export function etiquetaEstado(estado: string): string {

@@ -39,6 +39,21 @@ export const routes: Routes = [
     loadComponent: () => import('./features/recepciones/recepcion-detalle').then((m) => m.RecepcionDetalleComponent),
   },
   {
+    path: 'inventario',
+    canActivate: [roleGuard(...PERSONAL)],
+    loadComponent: () => import('./features/inventario/inventario').then((m) => m.Inventario),
+  },
+  {
+    path: 'inventario/:id',
+    canActivate: [roleGuard(...PERSONAL)],
+    loadComponent: () => import('./features/inventario/unidad-detalle').then((m) => m.UnidadDetalleComponent),
+  },
+  {
+    path: 'movimientos',
+    canActivate: [roleGuard('OPERADOR')],
+    loadComponent: () => import('./features/inventario/movimiento').then((m) => m.Movimiento),
+  },
+  {
     path: 'contenedores',
     canActivate: [roleGuard(...PERSONAL, 'PORTERIA')],
     loadComponent: () => import('./features/contenedores/contenedores').then((m) => m.Contenedores),
