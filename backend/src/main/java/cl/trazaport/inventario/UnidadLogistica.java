@@ -38,6 +38,10 @@ public class UnidadLogistica {
     @Column(name = "codigo_externo", length = 60)
     private String codigoExterno;
 
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(name = "sscc", length = 18)
+    private String sscc;
+
     @Column(name = "tipo", nullable = false, length = 10)
     private String tipo;
 
@@ -99,6 +103,7 @@ public class UnidadLogistica {
     public UUID getId() { return id; }
     public String getCodigoCorto() { return codigoCorto; }
     public String getCodigoExterno() { return codigoExterno; }
+    public String getSscc() { return sscc; }
     public String getTipo() { return tipo; }
     public UUID getPadreId() { return padreId; }
     public UUID getContenedorId() { return contenedorId; }
@@ -122,6 +127,7 @@ public class UnidadLogistica {
     public void setId(UUID id) { this.id = id; }
     public void setCodigoCorto(String v) { this.codigoCorto = v; }
     public void setCodigoExterno(String v) { this.codigoExterno = v; }
+    public void setSscc(String v) { this.sscc = v; }
     public void setTipo(String v) { this.tipo = v; }
     public void setPadreId(UUID v) { this.padreId = v; }
     public void setContenedorId(UUID v) { this.contenedorId = v; }
