@@ -11,9 +11,14 @@ interface ItemMenu {
   roles: Rol[]; // vacío = cualquier usuario autenticado
 }
 
+const PERSONAL: Rol[] = ['ADMIN', 'JEFE_OPERACIONES', 'ENCARGADO_INVENTARIO', 'ENCARGADO_DOCUMENTAL', 'OPERADOR'];
+
 /** El menú muestra solo lo permitido; la seguridad real está en el backend (@PreAuthorize). */
 const MENU: ItemMenu[] = [
   { etiqueta: 'Inicio', ruta: '/', roles: [] },
+  { etiqueta: 'Clientes', ruta: '/clientes', roles: PERSONAL },
+  { etiqueta: 'Ubicaciones', ruta: '/ubicaciones', roles: PERSONAL },
+  { etiqueta: 'Parámetros', ruta: '/parametros', roles: ['ADMIN', 'JEFE_OPERACIONES'] },
   { etiqueta: 'Usuarios', ruta: '/usuarios', roles: ['ADMIN'] },
   { etiqueta: 'Auditoría', ruta: '/auditoria', roles: ['ADMIN'] },
 ];
