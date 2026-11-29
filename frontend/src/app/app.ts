@@ -17,6 +17,7 @@ const PERSONAL: Rol[] = ['ADMIN', 'JEFE_OPERACIONES', 'ENCARGADO_INVENTARIO', 'E
 const MENU: ItemMenu[] = [
   { etiqueta: 'Inicio', ruta: '/', roles: [] },
   { etiqueta: 'Documentos', ruta: '/documentos', roles: [...PERSONAL, 'PORTERIA'] },
+  { etiqueta: 'Recepciones', ruta: '/recepciones', roles: PERSONAL },
   { etiqueta: 'Contenedores', ruta: '/contenedores', roles: [...PERSONAL, 'PORTERIA'] },
   { etiqueta: 'Clientes', ruta: '/clientes', roles: PERSONAL },
   { etiqueta: 'Ubicaciones', ruta: '/ubicaciones', roles: PERSONAL },
