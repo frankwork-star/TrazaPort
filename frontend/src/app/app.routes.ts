@@ -13,6 +13,22 @@ export const routes: Routes = [
     loadComponent: () => import('./features/inicio/inicio').then((m) => m.Inicio),
   },
   {
+    path: 'documentos',
+    canActivate: [roleGuard(...PERSONAL, 'PORTERIA')],
+    loadComponent: () => import('./features/documentos/documentos').then((m) => m.Documentos),
+  },
+  {
+    path: 'documentos/:id',
+    canActivate: [roleGuard(...PERSONAL, 'PORTERIA')],
+    loadComponent: () =>
+      import('./features/documentos/documento-detalle').then((m) => m.DocumentoDetalleComponent),
+  },
+  {
+    path: 'contenedores',
+    canActivate: [roleGuard(...PERSONAL, 'PORTERIA')],
+    loadComponent: () => import('./features/contenedores/contenedores').then((m) => m.Contenedores),
+  },
+  {
     path: 'clientes',
     canActivate: [roleGuard(...PERSONAL)],
     loadComponent: () => import('./features/clientes/clientes').then((m) => m.Clientes),
