@@ -1,0 +1,6 @@
+.marca { font-weight: 600; margin-right: 16px; }
+.menu { display: flex; gap: 4px; }
+.espacio { flex: 1; }
+.usuario { margin-right: 8px; }
+.activo { text-decoration: underline; }
+@media (max-width: 720px) { .usuario { display: none; } }
