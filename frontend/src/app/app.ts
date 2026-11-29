@@ -16,6 +16,8 @@ const PERSONAL: Rol[] = ['ADMIN', 'JEFE_OPERACIONES', 'ENCARGADO_INVENTARIO', 'E
 /** El menú muestra solo lo permitido; la seguridad real está en el backend (@PreAuthorize). */
 const MENU: ItemMenu[] = [
   { etiqueta: 'Inicio', ruta: '/', roles: [] },
+  { etiqueta: 'Documentos', ruta: '/documentos', roles: [...PERSONAL, 'PORTERIA'] },
+  { etiqueta: 'Contenedores', ruta: '/contenedores', roles: [...PERSONAL, 'PORTERIA'] },
   { etiqueta: 'Clientes', ruta: '/clientes', roles: PERSONAL },
   { etiqueta: 'Ubicaciones', ruta: '/ubicaciones', roles: PERSONAL },
   { etiqueta: 'Parámetros', ruta: '/parametros', roles: ['ADMIN', 'JEFE_OPERACIONES'] },
