@@ -88,3 +88,57 @@ export interface Parametro {
   valor: string;
   descripcion: string | null;
 }
+
+// ---------- Épica 3: documentos y contenedores ----------
+export type TipoDocumento = 'MASTER' | 'HOUSE';
+export type EstadoAduanero = 'PENDIENTE_DESTINACION' | 'LIBERADO' | 'RETENIDO';
+export type TipoOperacion = 'IMPORTACION' | 'EXPORTACION';
+export const TIPOS_OPERACION: TipoOperacion[] = ['IMPORTACION', 'EXPORTACION'];
+export const ESTADOS_ADUANEROS: EstadoAduanero[] = ['PENDIENTE_DESTINACION', 'LIBERADO', 'RETENIDO'];
+
+export interface Documento {
+  id: string;
+  numero: string;
+  tipo: TipoDocumento;
+  documentoPadreId: string | null;
+  clienteId: string;
+  clienteNombre: string | null;
+  agenteId: string | null;
+  manifiesto: string | null;
+  naviera: string | null;
+  naveViaje: string | null;
+  tipoOperacion: TipoOperacion;
+  bultosDeclarados: number;
+  pesoDeclaradoKg: number;
+  volumenDeclaradoM3: number | null;
+  valorCifUsd: number | null;
+  estadoAduanero: EstadoAduanero;
+  autorizacionRef: string | null;
+  autorizacionFecha: string | null;
+  autorizacionRegistradaPor: string | null;
+  autorizacionConfirmadaPor: string | null;
+  fechaArriboEstimada: string | null;
+  creadoEn: string;
+}
+
+export type EstadoContenedor = 'ESPERADO' | 'RECIBIDO' | 'DESCONSOLIDADO' | 'DESPACHADO';
+
+export interface Contenedor {
+  id: string;
+  numero: string;
+  tipoTamano: string | null;
+  documentoId: string;
+  documentoNumero: string | null;
+  sello: string | null;
+  estado: EstadoContenedor;
+  creadoEn: string;
+}
+
+export interface DocumentoDetalle {
+  documento: Documento;
+  padreNumero: string | null;
+  hijos: Documento[];
+  contenedores: Contenedor[];
+  bultosEnHijos: number;
+  pesoEnHijosKg: number;
+}
