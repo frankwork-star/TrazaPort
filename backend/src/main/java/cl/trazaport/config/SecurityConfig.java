@@ -4,6 +4,7 @@ import java.time.Clock;
 import java.util.Arrays;
 import java.util.List;
 
+import org.springframework.security.web.header.writers.CrossOriginResourcePolicyHeaderWriter;
 import org.springframework.beans.factory.annotation.Qualifier;
 import cl.trazaport.auth.JwtService;
 import org.springframework.context.annotation.Bean;
@@ -51,15 +52,12 @@ public class SecurityConfig {
                 .accessDeniedHandler((req, res, ex) -> ProblemJson.escribir(res, 403, "Acceso denegado",
                         "No tienes permiso para esta operación.", "ACCESO_DENEGADO")))
             .headers(h -> h
-                .contentSecurityPolicy(c -> c.policyDirectives("default-src 'none'; frame-ancestors 'none'"))
-                .httpStrictTransportSecurity(s -> s.includeSubDomains(true).maxAgeInSeconds(31_536_000))
-                .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER))
-                .frameOptions(f -> f.deny())
-            .crossOriginResourcePolicy(c -> c.policy(
-        org.springframework.security.web.header.writers.CrossOriginResourcePolicyHeaderWriter
-            .CrossOriginResourcePolicy.SAME_ORIGIN)))
-            .addFilterBefore(new RateLimitFilter(limiter), UsernamePasswordAuthenticationFilter.class)
-            .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
+    .contentSecurityPolicy(c -> c.policyDirectives("default-src 'none'; frame-ancestors 'none'"))
+    .httpStrictTransportSecurity(s -> s.includeSubDomains(true).maxAgeInSeconds(31_536_000))
+    .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER))
+    .crossOriginResourcePolicy(c -> c.policy(
+            CrossOriginResourcePolicyHeaderWriter.CrossOriginResourcePolicy.SAME_ORIGIN))
+    .frameOptions(f -> f.deny()));
 
         return http.build();
     }
