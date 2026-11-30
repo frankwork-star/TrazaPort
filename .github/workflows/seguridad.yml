@@ -39,7 +39,7 @@ jobs:
     if: ${{ vars.ZAP_TARGET_URL != '' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: zaproxy/action-baseline@v0.14.0
+      - uses: zaproxy/action-baseline@v0.15.0
         with:
           target: ${{ vars.ZAP_TARGET_URL }}
           allow_issue_writing: false
