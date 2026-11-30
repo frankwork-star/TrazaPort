@@ -41,6 +41,11 @@ export const ETIQUETA_ESTADO: Record<string, string> = {
   TRASLADO_EXTERNO: 'Traslado externo',
   AJUSTE: 'Ajuste',
   INCIDENCIA: 'Incidencia',
+  SOLICITADO: 'Solicitado',
+  VALIDADO: 'Validado',
+  BLOQUEADO: 'Bloqueado',
+  EJECUTADO: 'Ejecutado',
+  CANCELADO: 'Cancelado',
 };
 
 export function etiquetaEstado(estado: string): string {

@@ -47,6 +47,7 @@ export interface FiltrosUnidades {
   codigo: string;
   estadoOperativo: string;
   estadoAduanero: string;
+  clienteId?: string;
 }
 
 export interface MovimientoSolicitud {
@@ -69,12 +70,13 @@ export class InventarioService {
   private readonly url = `${environment.apiBaseUrl}/unidades`;
 
   buscar(f: FiltrosUnidades, page: number, size: number): Observable<Pagina<Unidad>> {
-    const params = new HttpParams()
+    let params = new HttpParams()
       .set('codigo', f.codigo)
       .set('estadoOperativo', f.estadoOperativo)
       .set('estadoAduanero', f.estadoAduanero)
       .set('page', page)
       .set('size', size);
+    if (f.clienteId) params = params.set('clienteId', f.clienteId);
     return this.http.get<Pagina<Unidad>>(this.url, { params });
   }
 
