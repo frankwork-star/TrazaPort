@@ -39,6 +39,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/recepciones/recepcion-detalle').then((m) => m.RecepcionDetalleComponent),
   },
   {
+    path: 'recepciones/:id/comprobante',
+    canActivate: [roleGuard(...PERSONAL)],
+    loadComponent: () => import('./features/comprobantes/comprobante-versiones').then((m) => m.ComprobanteVersiones),
+  },
+  {
     path: 'inventario',
     canActivate: [roleGuard(...PERSONAL)],
     loadComponent: () => import('./features/inventario/inventario').then((m) => m.Inventario),
