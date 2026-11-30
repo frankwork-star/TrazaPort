@@ -23,7 +23,6 @@ import org.springframework.transaction.annotation.Transactional;
  * pedir como JSON o como CSV; cada exportación CSV queda en la auditoría.
  */
 @Service
-@Transactional(readOnly = true)
 public class InformeService {
 
     static final ZoneId ZONA = ZoneId.of("America/Santiago");
@@ -61,6 +60,7 @@ public class InformeService {
 
     // ------------------------------------------------------------------ T-080
 
+    @Transactional(readOnly = true)
     public List<FaltanteSobranteFila> faltantesSobrantes(LocalDate desde, LocalDate hasta) {
         validarRango(desde, hasta);
         StringBuilder sql = new StringBuilder("""
@@ -88,15 +88,15 @@ public class InformeService {
             sql.append(" AND i.creado_en < ?");
             args.add(finExclusivo(hasta));
         }
-        sql.append("""
-                 GROUP BY d.id, COALESCE(d.manifiesto, dp.manifiesto), d.numero, c.razon_social
-                 ORDER BY COALESCE(d.manifiesto, dp.manifiesto) NULLS LAST, d.numero NULLS LAST
-                 LIMIT\s""").append(LIMITE);
+        sql.append(" GROUP BY d.id, COALESCE(d.manifiesto, dp.manifiesto), d.numero, c.razon_social")
+                .append(" ORDER BY COALESCE(d.manifiesto, dp.manifiesto) NULLS LAST, d.numero NULLS LAST")
+                .append(" LIMIT ").append(LIMITE);
         return jdbc.query(sql.toString(), (rs, n) -> new FaltanteSobranteFila(rs.getString("manifiesto"),
                 rs.getString("documento"), rs.getString("cliente"), rs.getLong("b_falt"), rs.getLong("b_sob"),
                 rs.getBigDecimal("k_falt"), rs.getBigDecimal("k_sob"), rs.getLong("incidencias")), args.toArray());
     }
 
+    @Transactional
     public String faltantesSobrantesCsv(LocalDate desde, LocalDate hasta) {
         List<FaltanteSobranteFila> filas = faltantesSobrantes(desde, hasta);
         registrarExportacion("faltantes-sobrantes", desde, hasta, filas.size());
@@ -111,6 +111,7 @@ public class InformeService {
     // ------------------------------------------------------------------ T-081
 
     /** Unidades aún en depósito cuya fecha límite (o la prórroga, RN-06) ya pasó. «desde/hasta» filtran esa fecha. */
+    @Transactional(readOnly = true)
     public List<SubastableFila> subastables(LocalDate desde, LocalDate hasta) {
         validarRango(desde, hasta);
         LocalDate hoy = hoy();
@@ -145,6 +146,7 @@ public class InformeService {
         }, args.toArray());
     }
 
+    @Transactional
     public String subastablesCsv(LocalDate desde, LocalDate hasta) {
         List<SubastableFila> filas = subastables(desde, hasta);
         registrarExportacion("subastables", desde, hasta, filas.size());
@@ -159,6 +161,7 @@ public class InformeService {
     // ------------------------------------------------------------------ T-082
 
     /** Mercancías recepcionadas en el rango; con {@code soloNoEntregadas} deja solo las que siguen en el recinto. */
+    @Transactional(readOnly = true)
     public List<RecepcionadaFila> recepcionadas(LocalDate desde, LocalDate hasta, boolean soloNoEntregadas) {
         validarRango(desde, hasta);
         StringBuilder sql = new StringBuilder("""
@@ -189,6 +192,7 @@ public class InformeService {
                 "DESPACHADA".equals(rs.getString("estado_operativo"))), args.toArray());
     }
 
+    @Transactional
     public String recepcionadasCsv(LocalDate desde, LocalDate hasta, boolean soloNoEntregadas) {
         List<RecepcionadaFila> filas = recepcionadas(desde, hasta, soloNoEntregadas);
         registrarExportacion(soloNoEntregadas ? "no-entregadas" : "recepcionadas", desde, hasta, filas.size());
