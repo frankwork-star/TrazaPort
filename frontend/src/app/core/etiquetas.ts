@@ -46,6 +46,11 @@ export const ETIQUETA_ESTADO: Record<string, string> = {
   BLOQUEADO: 'Bloqueado',
   EJECUTADO: 'Ejecutado',
   CANCELADO: 'Cancelado',
+  ABIERTA: 'Abierta',
+  EN_INVESTIGACION: 'En investigación',
+  RESUELTA: 'Resuelta',
+  OBSERVADO: 'Observado',
+  AFORO: 'Aforo',
 };
 
 export function etiquetaEstado(estado: string): string {
