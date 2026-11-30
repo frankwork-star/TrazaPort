@@ -20,6 +20,8 @@ const MENU: ItemMenu[] = [
   { etiqueta: 'Recepciones', ruta: '/recepciones', roles: PERSONAL },
   { etiqueta: 'Inventario', ruta: '/inventario', roles: PERSONAL },
   { etiqueta: 'Movimientos', ruta: '/movimientos', roles: ['OPERADOR'] },
+  { etiqueta: 'Inspecciones', ruta: '/inspecciones', roles: PERSONAL },
+  { etiqueta: 'Incidencias', ruta: '/incidencias', roles: PERSONAL },
   { etiqueta: 'Despachos', ruta: '/despachos', roles: [...PERSONAL, 'CLIENTE'] },
   { etiqueta: 'Contenedores', ruta: '/contenedores', roles: [...PERSONAL, 'PORTERIA'] },
   { etiqueta: 'Clientes', ruta: '/clientes', roles: PERSONAL },
