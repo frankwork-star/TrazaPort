@@ -39,6 +39,51 @@ export const routes: Routes = [
     loadComponent: () => import('./features/recepciones/recepcion-detalle').then((m) => m.RecepcionDetalleComponent),
   },
   {
+    path: 'inventario',
+    canActivate: [roleGuard(...PERSONAL)],
+    loadComponent: () => import('./features/inventario/inventario').then((m) => m.Inventario),
+  },
+  {
+    path: 'inventario/:id',
+    canActivate: [roleGuard(...PERSONAL)],
+    loadComponent: () => import('./features/inventario/unidad-detalle').then((m) => m.UnidadDetalleComponent),
+  },
+  {
+    path: 'movimientos',
+    canActivate: [roleGuard('OPERADOR')],
+    loadComponent: () => import('./features/inventario/movimiento').then((m) => m.Movimiento),
+  },
+  {
+    path: 'despachos',
+    canActivate: [roleGuard(...PERSONAL, 'CLIENTE')],
+    loadComponent: () => import('./features/despachos/despachos').then((m) => m.Despachos),
+  },
+  {
+    path: 'despachos/nuevo',
+    canActivate: [roleGuard('JEFE_OPERACIONES', 'ENCARGADO_DOCUMENTAL', 'OPERADOR', 'CLIENTE')],
+    loadComponent: () => import('./features/despachos/despacho-nuevo').then((m) => m.DespachoNuevo),
+  },
+  {
+    path: 'despachos/:id',
+    canActivate: [roleGuard(...PERSONAL, 'CLIENTE')],
+    loadComponent: () => import('./features/despachos/despacho-detalle').then((m) => m.DespachoDetalleComponent),
+  },
+  {
+    path: 'inspecciones',
+    canActivate: [roleGuard(...PERSONAL)],
+    loadComponent: () => import('./features/inspecciones/inspecciones').then((m) => m.Inspecciones),
+  },
+  {
+    path: 'incidencias',
+    canActivate: [roleGuard(...PERSONAL)],
+    loadComponent: () => import('./features/incidencias/incidencias').then((m) => m.IncidenciasPagina),
+  },
+  {
+    path: 'desconsolidacion',
+    canActivate: [roleGuard('OPERADOR')],
+    loadComponent: () => import('./features/desconsolidacion/desconsolidacion').then((m) => m.Desconsolidacion),
+  },
+  {
     path: 'contenedores',
     canActivate: [roleGuard(...PERSONAL, 'PORTERIA')],
     loadComponent: () => import('./features/contenedores/contenedores').then((m) => m.Contenedores),

@@ -17,7 +17,8 @@ import org.springframework.stereotype.Service;
 public class CodigoService {
 
     static final String ALFABETO = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-    static final int LARGO = 8;
+    public static final String ALFABETO_PUBLICO = ALFABETO;
+    public static final int LARGO = 8;
     private static final int MAX_REINTENTOS = 25;
 
     private final SecureRandom azar = new SecureRandom();

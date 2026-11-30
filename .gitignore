@@ -2,6 +2,7 @@
 .env
 *.pem
 *.key
+respaldos/
 # Backend
 backend/target/
 *.class
