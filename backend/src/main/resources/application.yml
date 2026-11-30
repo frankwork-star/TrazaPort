@@ -37,4 +37,7 @@ server:
 management:
   endpoints:
     access:
-      default: none                # Actuator cerrado salvo en dev (T-093)
+      default: none
+    web:
+      discovery:
+        enabled: false
