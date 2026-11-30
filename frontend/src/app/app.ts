@@ -28,6 +28,7 @@ const MENU: ItemMenu[] = [
   { etiqueta: 'Conciliación', ruta: '/conciliacion', roles: ['ADMIN', 'JEFE_OPERACIONES', 'ENCARGADO_INVENTARIO'] },
   { etiqueta: 'Informes', ruta: '/reportes', roles: ['ADMIN', 'JEFE_OPERACIONES', 'ENCARGADO_INVENTARIO', 'ENCARGADO_DOCUMENTAL'] },
   { etiqueta: 'Ingresos esperados', ruta: '/ingresos', roles: [...PERSONAL, 'PORTERIA'] },
+  { etiqueta: 'Importar manifiesto', ruta: '/importar-manifiesto', roles: ['ENCARGADO_DOCUMENTAL'] },
   { etiqueta: 'Clientes', ruta: '/clientes', roles: PERSONAL },
   { etiqueta: 'Ubicaciones', ruta: '/ubicaciones', roles: PERSONAL },
   { etiqueta: 'Parámetros', ruta: '/parametros', roles: ['ADMIN', 'JEFE_OPERACIONES'] },

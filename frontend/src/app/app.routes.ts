@@ -104,6 +104,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/ingresos/ingresos').then((m) => m.Ingresos),
   },
   {
+    path: 'importar-manifiesto',
+    canActivate: [roleGuard('ENCARGADO_DOCUMENTAL')],
+    loadComponent: () => import('./features/importacion/importacion').then((m) => m.Importacion),
+  },
+  {
     path: 'contenedores',
     canActivate: [roleGuard(...PERSONAL, 'PORTERIA')],
     loadComponent: () => import('./features/contenedores/contenedores').then((m) => m.Contenedores),
