@@ -84,6 +84,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/desconsolidacion/desconsolidacion').then((m) => m.Desconsolidacion),
   },
   {
+    path: 'conciliacion',
+    canActivate: [roleGuard('ENCARGADO_INVENTARIO', 'JEFE_OPERACIONES', 'ADMIN')],
+    loadComponent: () => import('./features/conciliacion/conciliacion').then((m) => m.ConciliacionPagina),
+  },
+  {
     path: 'contenedores',
     canActivate: [roleGuard(...PERSONAL, 'PORTERIA')],
     loadComponent: () => import('./features/contenedores/contenedores').then((m) => m.Contenedores),
