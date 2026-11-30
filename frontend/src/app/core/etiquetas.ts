@@ -51,6 +51,8 @@ export const ETIQUETA_ESTADO: Record<string, string> = {
   RESUELTA: 'Resuelta',
   OBSERVADO: 'Observado',
   AFORO: 'Aforo',
+  INVESTIGANDO: 'Investigando',
+  AJUSTADA: 'Ajustada',
 };
 
 export function etiquetaEstado(estado: string): string {

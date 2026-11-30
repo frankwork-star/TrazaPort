@@ -20,6 +20,9 @@ import { RecepcionDetalle, RecepcionesService } from '../../core/recepciones.ser
     <section class="pagina recepcion">
       <header class="cabecera no-imprimir">
         <a mat-button routerLink="/recepciones">← Recepciones</a>
+        @if (r(); as x) {
+  <a mat-stroked-button [routerLink]="['/recepciones', x.id, 'comprobante']">Versiones y reemplazo</a>
+}S
         <button mat-flat-button type="button" (click)="imprimir()">Imprimir comprobante</button>
       </header>
       @if (error()) { <p class="error" role="alert">{{ error() }}</p> }

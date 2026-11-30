@@ -39,6 +39,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/recepciones/recepcion-detalle').then((m) => m.RecepcionDetalleComponent),
   },
   {
+    path: 'recepciones/:id/comprobante',
+    canActivate: [roleGuard(...PERSONAL)],
+    loadComponent: () => import('./features/comprobantes/comprobante-versiones').then((m) => m.ComprobanteVersiones),
+  },
+  {
     path: 'inventario',
     canActivate: [roleGuard(...PERSONAL)],
     loadComponent: () => import('./features/inventario/inventario').then((m) => m.Inventario),
@@ -82,6 +87,26 @@ export const routes: Routes = [
     path: 'desconsolidacion',
     canActivate: [roleGuard('OPERADOR')],
     loadComponent: () => import('./features/desconsolidacion/desconsolidacion').then((m) => m.Desconsolidacion),
+  },
+  {
+    path: 'conciliacion',
+    canActivate: [roleGuard('ENCARGADO_INVENTARIO', 'JEFE_OPERACIONES', 'ADMIN')],
+    loadComponent: () => import('./features/conciliacion/conciliacion').then((m) => m.ConciliacionPagina),
+  },
+  {
+    path: 'reportes',
+    canActivate: [roleGuard('ADMIN', 'JEFE_OPERACIONES', 'ENCARGADO_INVENTARIO', 'ENCARGADO_DOCUMENTAL')],
+    loadComponent: () => import('./features/reportes/reportes').then((m) => m.Reportes),
+  },
+  {
+    path: 'ingresos',
+    canActivate: [roleGuard(...PERSONAL, 'PORTERIA')],
+    loadComponent: () => import('./features/ingresos/ingresos').then((m) => m.Ingresos),
+  },
+  {
+    path: 'importar-manifiesto',
+    canActivate: [roleGuard('ENCARGADO_DOCUMENTAL')],
+    loadComponent: () => import('./features/importacion/importacion').then((m) => m.Importacion),
   },
   {
     path: 'contenedores',
