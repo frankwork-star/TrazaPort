@@ -54,7 +54,10 @@ public class SecurityConfig {
                 .contentSecurityPolicy(c -> c.policyDirectives("default-src 'none'; frame-ancestors 'none'"))
                 .httpStrictTransportSecurity(s -> s.includeSubDomains(true).maxAgeInSeconds(31_536_000))
                 .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER))
-                .frameOptions(f -> f.deny()))
+                .frameOptions(f -> f.deny())
+            .crossOriginResourcePolicy(c -> c.policy(
+        org.springframework.security.web.header.writers.CrossOriginResourcePolicyHeaderWriter
+            .CrossOriginResourcePolicy.SAME_ORIGIN)))
             .addFilterBefore(new RateLimitFilter(limiter), UsernamePasswordAuthenticationFilter.class)
             .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
 
