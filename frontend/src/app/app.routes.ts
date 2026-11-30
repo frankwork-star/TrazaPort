@@ -54,6 +54,21 @@ export const routes: Routes = [
     loadComponent: () => import('./features/inventario/movimiento').then((m) => m.Movimiento),
   },
   {
+    path: 'despachos',
+    canActivate: [roleGuard(...PERSONAL, 'CLIENTE')],
+    loadComponent: () => import('./features/despachos/despachos').then((m) => m.Despachos),
+  },
+  {
+    path: 'despachos/nuevo',
+    canActivate: [roleGuard('JEFE_OPERACIONES', 'ENCARGADO_DOCUMENTAL', 'OPERADOR', 'CLIENTE')],
+    loadComponent: () => import('./features/despachos/despacho-nuevo').then((m) => m.DespachoNuevo),
+  },
+  {
+    path: 'despachos/:id',
+    canActivate: [roleGuard(...PERSONAL, 'CLIENTE')],
+    loadComponent: () => import('./features/despachos/despacho-detalle').then((m) => m.DespachoDetalleComponent),
+  },
+  {
     path: 'contenedores',
     canActivate: [roleGuard(...PERSONAL, 'PORTERIA')],
     loadComponent: () => import('./features/contenedores/contenedores').then((m) => m.Contenedores),
