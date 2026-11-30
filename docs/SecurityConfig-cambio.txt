@@ -1,0 +1,7 @@
+En backend/src/main/java/cl/trazaport/config/SecurityConfig.java, dentro de .authorizeHttpRequests(a -> a ...
+agrega ESTA línea justo antes de  .anyRequest().authenticated()  :
+
+                // T-093: estas rutas no existen en producción; se responde 404 (y no 401) para no delatar nada.
+                .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/actuator/**").permitAll()
+
+(permitAll aquí NO expone nada: no hay ningún controlador en esas rutas, así que Spring responde 404.)

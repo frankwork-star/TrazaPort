@@ -1,0 +1,9 @@
+En backend/src/main/resources/application.yml, dentro de tu bloque management: existente, deja:
+
+management:
+  endpoints:
+    access:
+      default: none
+    web:
+      discovery:
+        enabled: false
