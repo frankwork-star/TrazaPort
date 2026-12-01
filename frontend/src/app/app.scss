@@ -1,6 +1,255 @@
-.marca { font-weight: 600; margin-right: 16px; }
-.menu { display: flex; gap: 4px; }
-.espacio { flex: 1; }
-.usuario { margin-right: 8px; }
-.activo { text-decoration: underline; }
-@media (max-width: 720px) { .usuario { display: none; } }
+// Estructura general. Escritorio: menú fijo a la izquierda. Móvil: barra superior + cajón.
+:host {
+  display: block;
+}
+
+.saltar {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 10px 16px;
+  border-radius: 4px;
+  background: #000;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+
+  &:focus-visible {
+    transform: none;
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px #000;
+  }
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+
+  &.con-menu {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+}
+
+.contenido {
+  min-width: 0;
+}
+
+main {
+  outline: none;
+}
+
+// ------------------------------------------------------------ Menú lateral (la zona expresiva)
+.lateral {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  box-sizing: border-box;
+  padding: 20px 12px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #000;
+  color: #fff;
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.lateral-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 20px;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #fff;
+  font-size: 1.25rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 0.9375rem;
+    text-decoration: none;
+
+    &:hover {
+      background: #262626;
+    }
+
+    // Página actual: bloque blanco, como una etiqueta invertida.
+    &.activo {
+      background: #fff;
+      color: #000;
+      font-weight: 650;
+    }
+  }
+}
+
+.grupo {
+  margin-top: 20px;
+}
+
+.grupo-titulo {
+  margin: 0 0 4px;
+  padding: 0 12px;
+  color: #a6a6a6;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.sesion {
+  margin-top: auto;
+  padding: 16px 8px 4px;
+  border-top: 1px solid #333;
+
+  p {
+    margin: 0;
+    max-width: none;
+  }
+}
+
+.sesion-nombre {
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.sesion-rol {
+  color: #a6a6a6;
+  font-size: 0.8125rem;
+}
+
+.salir {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  border: 1.5px solid #fff;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #fff;
+    color: #000;
+  }
+}
+
+// ------------------------------------------------------------ Barra superior (móvil)
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  background: #000;
+  color: #fff;
+}
+
+.barra-marca {
+  font-size: 1.125rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.boton-menu,
+.cerrar {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    background: #262626;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 0;
+  }
+}
+
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+// ------------------------------------------------------------ Móvil y tablet
+@media (max-width: 959.98px) {
+  .shell.con-menu {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // Cajón: fuera de pantalla y fuera del orden de tabulación hasta que se abre.
+  .lateral {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1000;
+    width: min(88vw, 20rem);
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition:
+      transform 0.2s ease,
+      visibility 0s linear 0.2s;
+
+    &.abierto {
+      visibility: visible;
+      transform: none;
+      transition: transform 0.2s ease;
+    }
+  }
+}
+
+@media print {
+  .lateral,
+  .barra,
+  .fondo,
+  .saltar {
+    display: none !important;
+  }
+
+  .shell,
+  .shell.con-menu {
+    display: block;
+  }
+}

@@ -17,5 +17,15 @@ describe('App', () => {
     await fixture.whenStable();
     expect(fixture.componentInstance).toBeTruthy();
     expect(fixture.nativeElement.querySelector('mat-toolbar')).toBeNull();
+    expect(fixture.nativeElement.querySelector('nav')).toBeNull();
+    expect(fixture.nativeElement.querySelector('aside')).toBeNull();
+  });
+
+  it('ofrece un enlace para saltar al contenido y un único <main>', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('a.saltar')?.getAttribute('href')).toBe('#contenido');
+    expect(el.querySelectorAll('main').length).toBe(1);
   });
 });

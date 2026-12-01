@@ -1,16 +1,85 @@
-@if (auth.autenticado()) {
-  <mat-toolbar>
-    <span class="marca">TrazaPort</span>
-    <nav class="menu" aria-label="Principal">
-      @for (item of menu(); track item.ruta) {
-        <a mat-button [routerLink]="item.ruta" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: item.ruta === '/' }">
-          {{ item.etiqueta }}
+<a class="saltar" href="#contenido" (click)="irAlContenido($event)">Saltar al contenido</a>
+
+<div class="shell" [class.con-menu]="auth.autenticado()">
+  @if (auth.autenticado()) {
+    @if (movil() && abierto()) {
+      <div class="fondo" (click)="cerrar()" aria-hidden="true"></div>
+    }
+
+    <aside
+      id="menu-principal"
+      class="lateral"
+      [class.abierto]="abierto()"
+      [cdkTrapFocus]="movil() && abierto()"
+      [cdkTrapFocusAutoCapture]="true"
+      (keydown.escape)="cerrar()"
+    >
+      <div class="lateral-cabecera">
+        <a class="marca" routerLink="/" aria-label="TrazaPort, ir al inicio">
+          <svg class="marca-logo" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <rect width="24" height="24" rx="4" fill="#fff" />
+            <path d="M5 5h2v14H5zM9 5h1v14H9zM12 5h3v14h-3zM17 5h1v14h-1zM19.5 5H21v14h-1.5z" fill="#000" />
+          </svg>
+          <span>TrazaPort</span>
         </a>
-      }
-    </nav>
-    <span class="espacio"></span>
-    <span class="usuario">{{ auth.usuario()?.nombreCompleto }}</span>
-    <button mat-button type="button" (click)="salir()">Salir</button>
-  </mat-toolbar>
-}
-<router-outlet />
+        @if (movil()) {
+          <button type="button" class="cerrar" (click)="cerrar()" aria-label="Cerrar menú">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+              <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" />
+            </svg>
+          </button>
+        }
+      </div>
+
+      <nav aria-label="Principal">
+        <ul class="lista">
+          <li>
+            <a routerLink="/" routerLinkActive="activo" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+          </li>
+        </ul>
+        @for (g of grupos(); track g.nombre) {
+          <section class="grupo">
+            <p class="grupo-titulo" [id]="'grupo-' + $index">{{ g.nombre }}</p>
+            <ul class="lista" [attr.aria-labelledby]="'grupo-' + $index">
+              @for (item of g.items; track item.ruta) {
+                <li>
+                  <a [routerLink]="item.ruta" routerLinkActive="activo" ariaCurrentWhenActive="page">{{ item.etiqueta }}</a>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </nav>
+
+      <div class="sesion">
+        <p class="sesion-nombre">{{ auth.usuario()?.nombreCompleto }}</p>
+        <p class="sesion-rol">{{ rolEtiqueta() }}</p>
+        <button type="button" class="salir" (click)="salir()">Cerrar sesión</button>
+      </div>
+    </aside>
+  }
+
+  <div class="contenido" [attr.inert]="movil() && abierto() ? '' : null">
+    @if (auth.autenticado() && movil()) {
+      <header class="barra">
+        <button
+          #botonMenu
+          type="button"
+          class="boton-menu"
+          (click)="alternar()"
+          [attr.aria-expanded]="abierto()"
+          aria-controls="menu-principal"
+          aria-label="Abrir menú"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          </svg>
+        </button>
+        <span class="barra-marca">TrazaPort</span>
+      </header>
+    }
+    <main id="contenido" #principal tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>
