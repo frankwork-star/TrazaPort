@@ -1,44 +1,15 @@
-import { Component, computed, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { A11yModule } from '@angular/cdk/a11y';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { AuthStore } from './core/auth.store';
-import { Rol } from './core/models';
-
-interface ItemMenu {
-  etiqueta: string;
-  ruta: string;
-  roles: Rol[]; // vacío = cualquier usuario autenticado
-}
-
-const PERSONAL: Rol[] = ['ADMIN', 'JEFE_OPERACIONES', 'ENCARGADO_INVENTARIO', 'ENCARGADO_DOCUMENTAL', 'OPERADOR'];
-
-/** El menú muestra solo lo permitido; la seguridad real está en el backend (@PreAuthorize). */
-const MENU: ItemMenu[] = [
-  { etiqueta: 'Inicio', ruta: '/', roles: [] },
-  { etiqueta: 'Documentos', ruta: '/documentos', roles: [...PERSONAL, 'PORTERIA'] },
-  { etiqueta: 'Recepciones', ruta: '/recepciones', roles: PERSONAL },
-  { etiqueta: 'Inventario', ruta: '/inventario', roles: PERSONAL },
-  { etiqueta: 'Movimientos', ruta: '/movimientos', roles: ['OPERADOR'] },
-  { etiqueta: 'Inspecciones', ruta: '/inspecciones', roles: PERSONAL },
-  { etiqueta: 'Incidencias', ruta: '/incidencias', roles: PERSONAL },
-  { etiqueta: 'Despachos', ruta: '/despachos', roles: [...PERSONAL, 'CLIENTE'] },
-  { etiqueta: 'Contenedores', ruta: '/contenedores', roles: [...PERSONAL, 'PORTERIA'] },
-  { etiqueta: 'Desconsolidación', ruta: '/desconsolidacion', roles: ['OPERADOR'] },
-  { etiqueta: 'Conciliación', ruta: '/conciliacion', roles: ['ADMIN', 'JEFE_OPERACIONES', 'ENCARGADO_INVENTARIO'] },
-  { etiqueta: 'Informes', ruta: '/reportes', roles: ['ADMIN', 'JEFE_OPERACIONES', 'ENCARGADO_INVENTARIO', 'ENCARGADO_DOCUMENTAL'] },
-  { etiqueta: 'Ingresos esperados', ruta: '/ingresos', roles: [...PERSONAL, 'PORTERIA'] },
-  { etiqueta: 'Importar manifiesto', ruta: '/importar-manifiesto', roles: ['ENCARGADO_DOCUMENTAL'] },
-  { etiqueta: 'Clientes', ruta: '/clientes', roles: PERSONAL },
-  { etiqueta: 'Ubicaciones', ruta: '/ubicaciones', roles: PERSONAL },
-  { etiqueta: 'Parámetros', ruta: '/parametros', roles: ['ADMIN', 'JEFE_OPERACIONES'] },
-  { etiqueta: 'Usuarios', ruta: '/usuarios', roles: ['ADMIN'] },
-  { etiqueta: 'Auditoría', ruta: '/auditoria', roles: ['ADMIN'] },
-];
+import { ETIQUETA_ROL, menuVisible } from './core/menu';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatToolbarModule, MatButtonModule],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, A11yModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -46,7 +17,59 @@ export class App {
   protected readonly auth = inject(AuthStore);
   private readonly router = inject(Router);
 
-  protected readonly menu = computed(() => MENU.filter((i) => this.auth.tieneRol(...i.roles)));
+  /** Por debajo de 960 px el menú pasa a ser un cajón que se abre con el botón de la barra. */
+  protected readonly movil = toSignal(
+    inject(BreakpointObserver)
+      .observe('(max-width: 959.98px)')
+      .pipe(map((r) => r.matches)),
+    { initialValue: false },
+  );
+  protected readonly abierto = signal(false);
+
+  protected readonly grupos = computed(() => menuVisible((...roles) => this.auth.tieneRol(...roles)));
+  protected readonly rolEtiqueta = computed(() => {
+    const rol = this.auth.rol();
+    return rol ? ETIQUETA_ROL[rol] : '';
+  });
+
+  private readonly botonMenu = viewChild<ElementRef<HTMLButtonElement>>('botonMenu');
+  private readonly principal = viewChild<ElementRef<HTMLElement>>('principal');
+
+  constructor() {
+    // Al navegar con el cajón abierto, se cierra y el foco pasa al contenido nuevo.
+    this.router.events
+      .pipe(
+        filter((e) => e instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => {
+        if (this.abierto()) {
+          this.abierto.set(false);
+          // Se espera a que Angular quite `inert` del contenido antes de mover el foco.
+          setTimeout(() => this.principal()?.nativeElement.focus({ preventScroll: true }));
+        }
+      });
+
+    // Si la ventana se ensancha, el cajón deja de estar "abierto".
+    effect(() => {
+      if (!this.movil()) this.abierto.set(false);
+    });
+  }
+
+  protected alternar(): void {
+    this.abierto.update((v) => !v);
+  }
+
+  protected cerrar(): void {
+    if (!this.abierto()) return;
+    this.abierto.set(false);
+    setTimeout(() => this.botonMenu()?.nativeElement.focus());
+  }
+
+  protected irAlContenido(evento: Event): void {
+    evento.preventDefault();
+    this.principal()?.nativeElement.focus();
+  }
 
   protected salir(): void {
     this.auth.logout().subscribe(() => void this.router.navigate(['/login']));
