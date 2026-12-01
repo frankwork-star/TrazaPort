@@ -377,6 +377,7 @@ class IntegracionApiTest {
         assertThat(h.headers().firstValue("X-Content-Type-Options").orElse("")).isEqualTo("nosniff");
         assertThat(h.headers().firstValue("X-Frame-Options").orElse("")).isEqualTo("DENY");
         assertThat(h.headers().firstValue("Referrer-Policy").orElse("")).isEqualTo("no-referrer");
+        assertThat(h.headers().firstValue("Cross-Origin-Resource-Policy").orElse("")).isEqualTo("same-origin");
 
         // Un id mal formado devuelve 400 sin rastros de la pila ni nombres internos.
         Resp malo = get("/api/v1/unidades/no-es-un-uuid", tokens.get("OP"));
