@@ -1,0 +1,6 @@
+version: v1.25.0
+ignore:
+  SNYK-JAVA-ORGGLASSFISHJAXB-20883142:
+    - '*':
+        reason: Dependencia transitiva de Hibernate (jaxb-runtime). El importador de manifiestos procesa CSV, no XML.
+        expires: 2027-03-01T00:00:00.000Z
