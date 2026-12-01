@@ -52,12 +52,14 @@ public class SecurityConfig {
                 .accessDeniedHandler((req, res, ex) -> ProblemJson.escribir(res, 403, "Acceso denegado",
                         "No tienes permiso para esta operación.", "ACCESO_DENEGADO")))
             .headers(h -> h
-    .contentSecurityPolicy(c -> c.policyDirectives("default-src 'none'; frame-ancestors 'none'"))
-    .httpStrictTransportSecurity(s -> s.includeSubDomains(true).maxAgeInSeconds(31_536_000))
-    .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER))
-    .crossOriginResourcePolicy(c -> c.policy(
-            CrossOriginResourcePolicyHeaderWriter.CrossOriginResourcePolicy.SAME_ORIGIN))
-    .frameOptions(f -> f.deny()));
+                .contentSecurityPolicy(c -> c.policyDirectives("default-src 'none'; frame-ancestors 'none'"))
+                .httpStrictTransportSecurity(s -> s.includeSubDomains(true).maxAgeInSeconds(31_536_000))
+                .referrerPolicy(r -> r.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.NO_REFERRER))
+                .crossOriginResourcePolicy(c -> c.policy(
+                        CrossOriginResourcePolicyHeaderWriter.CrossOriginResourcePolicy.SAME_ORIGIN))
+                .frameOptions(f -> f.deny()))
+            .addFilterBefore(new RateLimitFilter(limiter), UsernamePasswordAuthenticationFilter.class)
+            .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
