@@ -7,7 +7,7 @@ set -euo pipefail
 ARCHIVO="${1:?Indica el archivo .dump}"
 [ "${DB_URL_RESTORE}" != "${DB_URL_PG:-}" ] || { echo "DB_URL_RESTORE no puede ser la base real"; exit 1; }
 pg_restore --no-owner --no-privileges --clean --if-exists --dbname="$DB_URL_RESTORE" "$ARCHIVO"
-TABLAS="usuarios clientes documentos unidades_logisticas eventos_trazabilidad recepciones despachos"
+TABLAS="usuarios clientes documentos_transporte unidades_logisticas eventos_trazabilidad recepciones despachos incidencias ubicaciones"
 printf '%-28s %10s\n' tabla filas
 for t in $TABLAS; do
   n=$(psql "$DB_URL_RESTORE" -Atc "select count(*) from $t")
