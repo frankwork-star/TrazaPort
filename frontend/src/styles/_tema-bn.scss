@@ -1,0 +1,530 @@
+@use 'sass:string';
+// TrazaPort · tema en blanco y negro.
+// Se carga con `@use './styles/tema-bn';` al inicio de src/styles.scss.
+//
+// Ideas del diseño
+//  - Una etiqueta de carga: negro sólido, trazos de 2 px, códigos en monoespaciada.
+//  - Sin colores de acento: el significado se marca con peso, trazo, relleno y símbolos.
+//  - Una sola zona expresiva (el menú lateral negro); el resto es silencioso.
+//  - Móvil primero: objetivos táctiles de 44 px, campos de 16 px (iOS no amplía), sin scroll horizontal de página.
+
+// `:root:root` (especificidad 0,2,0) gana a `html { ... }` del tema de Material sin importar el orden de carga.
+:root:root {
+  color-scheme: light;
+
+  // ---- Paleta (cinco valores) ----
+  --tb-negro: #000;
+  --tb-papel: #fff;
+  --tb-humo: #f4f4f4; // superficies suaves, hover de filas
+  --tb-ceniza: #d6d6d6; // líneas finas
+  --tb-plomo: #595959; // texto secundario (7:1 sobre blanco)
+
+  // ---- Tipografía ----
+  --tb-fuente: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --tb-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, 'Liberation Mono', monospace;
+
+  // ---- Forma y espacio ----
+  --tb-radio: 4px;
+  --tb-toque: 44px; // mínimo táctil
+  --tb-trazo: 2px solid var(--tb-negro);
+  --tb-linea: 1px solid var(--tb-ceniza);
+  --tb-medida: 68ch;
+
+  // ---- Material (sistema M3) en monocromo ----
+  --mat-sys-primary: #000;
+  --mat-sys-on-primary: #fff;
+  --mat-sys-primary-container: #e8e8e8;
+  --mat-sys-on-primary-container: #000;
+  --mat-sys-secondary: #000;
+  --mat-sys-on-secondary: #fff;
+  --mat-sys-secondary-container: #e8e8e8;
+  --mat-sys-on-secondary-container: #000;
+  --mat-sys-tertiary: #000;
+  --mat-sys-on-tertiary: #fff;
+  --mat-sys-tertiary-container: #e8e8e8;
+  --mat-sys-on-tertiary-container: #000;
+  --mat-sys-error: #000;
+  --mat-sys-on-error: #fff;
+  --mat-sys-error-container: #e8e8e8;
+  --mat-sys-on-error-container: #000;
+  --mat-sys-background: #fff;
+  --mat-sys-on-background: #000;
+  --mat-sys-surface: #fff;
+  --mat-sys-on-surface: #000;
+  --mat-sys-surface-variant: #eee;
+  --mat-sys-on-surface-variant: #595959;
+  --mat-sys-surface-container-lowest: #fff;
+  --mat-sys-surface-container-low: #fafafa;
+  --mat-sys-surface-container: #fff;
+  --mat-sys-surface-container-high: #f4f4f4;
+  --mat-sys-surface-container-highest: #eee;
+  --mat-sys-surface-dim: #e8e8e8;
+  --mat-sys-surface-bright: #fff;
+  --mat-sys-surface-tint: #000;
+  --mat-sys-outline: #767676; // bordes de campos: 4,5:1 sobre blanco
+  --mat-sys-outline-variant: #d6d6d6;
+  --mat-sys-inverse-surface: #000; // avisos (snackbar) negros
+  --mat-sys-inverse-on-surface: #fff;
+  --mat-sys-inverse-primary: #fff;
+  --mat-sys-scrim: #000;
+  --mat-sys-shadow: #000;
+
+  // Formas: esquinas pequeñas. Los botones usan sus propias variables para no tocar los interruptores.
+  --mat-sys-corner-extra-small: 4px;
+  --mat-sys-corner-small: 4px;
+  --mat-sys-corner-medium: 6px;
+  --mat-sys-corner-large: 6px;
+  --mat-sys-corner-extra-large: 8px;
+  --mat-button-filled-container-shape: var(--tb-radio);
+  --mat-button-outlined-container-shape: var(--tb-radio);
+  --mat-button-text-container-shape: var(--tb-radio);
+  --mat-button-tonal-container-shape: var(--tb-radio);
+  --mat-button-protected-container-shape: var(--tb-radio);
+  --mat-filled-button-container-shape: var(--tb-radio);
+  --mat-outlined-button-container-shape: var(--tb-radio);
+  --mat-text-button-container-shape: var(--tb-radio);
+  --mat-button-filled-container-height: var(--tb-toque);
+  --mat-button-outlined-container-height: var(--tb-toque);
+  --mat-button-text-container-height: var(--tb-toque);
+  --mat-button-outlined-outline-color: #000;
+  --mat-button-outlined-outline-width: 1.5px;
+
+  // Tipografía de Material: una sola familia.
+  --mat-sys-body-large-font: var(--tb-fuente);
+  --mat-sys-body-medium-font: var(--tb-fuente);
+  --mat-sys-body-small-font: var(--tb-fuente);
+  --mat-sys-label-large-font: var(--tb-fuente);
+  --mat-sys-label-medium-font: var(--tb-fuente);
+  --mat-sys-label-small-font: var(--tb-fuente);
+  --mat-sys-title-large-font: var(--tb-fuente);
+  --mat-sys-title-medium-font: var(--tb-fuente);
+  --mat-sys-title-small-font: var(--tb-fuente);
+  --mat-sys-headline-large-font: var(--tb-fuente);
+  --mat-sys-headline-medium-font: var(--tb-fuente);
+  --mat-sys-headline-small-font: var(--tb-fuente);
+  --mat-sys-display-large-font: var(--tb-fuente);
+  --mat-sys-display-medium-font: var(--tb-fuente);
+  --mat-sys-display-small-font: var(--tb-fuente);
+
+  // Tablas: filas más altas (táctil) y líneas finas.
+  --mat-table-background-color: transparent;
+  --mat-table-row-item-outline-color: #d6d6d6;
+  --mat-table-header-container-height: 48px;
+  --mat-table-row-item-container-height: 52px;
+  --mat-table-header-headline-color: #000;
+  --mat-table-header-headline-weight: 650;
+  --mat-table-header-headline-size: 0.875rem;
+  --mat-table-row-item-label-text-color: #000;
+  --mat-paginator-container-background-color: transparent;
+  --mat-paginator-container-text-color: #000;
+}
+
+// ---------------------------------------------------------------- Base
+:root:root body {
+  margin: 0;
+  background: var(--tb-papel);
+  color: var(--tb-negro);
+  font-family: var(--tb-fuente);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--tb-negro);
+  color: var(--tb-papel);
+}
+
+:where(h1, h2, h3, h4) {
+  font-family: var(--tb-fuente);
+  color: var(--tb-negro);
+  text-wrap: balance;
+}
+
+:root:root h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  font-weight: 750;
+  font-stretch: 112%;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+:root:root h2 {
+  margin: 32px 0 12px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+:root:root h3 {
+  margin: 24px 0 8px;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+:where(p, li, dd) {
+  max-width: var(--tb-medida);
+}
+
+// Enlaces dentro del contenido: subrayado fino que se engrosa al apuntar.
+:where(main a:not([class]):not([mat-button]):not([mat-flat-button]):not([mat-stroked-button])) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+:root:root strong,
+:root:root b,
+:root:root dt {
+  font-weight: 650;
+}
+
+:root:root code,
+:root:root .codigo,
+:root:root .mat-column-codigo,
+:root:root .mat-column-codigoCorto,
+:root:root .mat-column-numero,
+:root:root .mat-column-rut,
+:root:root .mat-column-patente {
+  font-family: var(--tb-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+:root:root .codigo {
+  font-weight: 500;
+}
+
+:root:root pre {
+  margin: 8px 0;
+  padding: 12px;
+  overflow-x: auto;
+  border: var(--tb-linea);
+  border-radius: var(--tb-radio);
+  background: var(--tb-humo);
+  font-family: var(--tb-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+// ---------------------------------------------------------------- Enfoque (teclado)
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--tb-negro);
+  outline-offset: 2px;
+}
+
+// ---------------------------------------------------------------- Estructura de página
+// Estos selectores son los que ya usan las pantallas (.pagina, .cabecera, .filtros...).
+// `:root:root` los hace ganar a los estilos de cada componente (0,2,0).
+:root:root .pagina {
+  box-sizing: border-box;
+  padding: clamp(16px, 4vw, 40px);
+}
+
+// La cabecera de página lleva un trazo negro: es la "franja" de la etiqueta.
+:root:root .cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: var(--tb-trazo);
+
+  h1 {
+    margin: 0;
+  }
+}
+
+:root:root .filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+}
+
+:root:root .acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+// Paneles de alta/edición: bloque gris con trazo superior.
+:root:root .formulario {
+  padding: 20px;
+  border-top: var(--tb-trazo);
+  border-radius: 0;
+  background: var(--tb-humo);
+}
+
+:root:root fieldset {
+  margin: 16px 0;
+  padding: 8px 16px 16px;
+  border: var(--tb-linea);
+  border-radius: var(--tb-radio);
+  background: var(--tb-papel);
+}
+
+:root:root legend {
+  padding: 0 8px;
+  font-weight: 650;
+}
+
+// Texto secundario: gris sólido (en vez de opacidad, que baja el contraste).
+:root:root .nota,
+:root:root .meta,
+:root:root .desc,
+:root:root .vacio,
+:root:root .etiqueta,
+:root:root dt {
+  color: var(--tb-plomo);
+  opacity: 1;
+}
+
+:root:root dt {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+:root:root dd {
+  margin: 0;
+}
+
+// Mensajes: sin color, con símbolo y trazo para que no dependan del tono.
+:root:root .error,
+:root:root mat-error {
+  color: var(--tb-negro);
+  font-weight: 600;
+}
+
+:root:root p.error,
+:root:root .error[role='alert'] {
+  padding: 8px 12px;
+  border-left: 4px solid var(--tb-negro);
+  background: var(--tb-humo);
+
+  &::before {
+    content: '✕ ';
+    content: string.unquote("'✕ ' / ''");
+    font-weight: 800;
+  }
+}
+
+:root:root .ok,
+:root:root .exito {
+  color: var(--tb-negro);
+  font-weight: 600;
+
+  &::before {
+    content: '✓ ';
+    content: string.unquote("'✓ ' / ''");
+    font-weight: 800;
+  }
+}
+
+// Etiquetas de estado: contorno fino, forma rectangular, número tabular.
+:root:root .estado,
+:root:root .insignia {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1.5px solid var(--tb-negro);
+  border-radius: 2px;
+  background: var(--tb-papel);
+  color: var(--tb-negro);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+// ---------------------------------------------------------------- Tablas
+:root:root table:not(.mat-mdc-table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+
+  th {
+    padding: 10px 12px;
+    border-bottom: var(--tb-trazo);
+    font-size: 0.875rem;
+    font-weight: 650;
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  td {
+    padding: 10px 12px;
+    border-bottom: var(--tb-linea);
+    vertical-align: top;
+  }
+
+  tbody tr:hover td {
+    background: var(--tb-humo);
+  }
+}
+
+:root:root .mat-mdc-table {
+  font-variant-numeric: tabular-nums;
+}
+
+:root:root .mat-mdc-header-row {
+  border-bottom: var(--tb-trazo);
+}
+
+:root:root .mat-mdc-header-cell {
+  border-bottom-color: var(--tb-negro);
+}
+
+:root:root .mat-mdc-row:hover {
+  background: var(--tb-humo);
+}
+
+:root:root .mat-mdc-paginator {
+  border-top: var(--tb-linea);
+}
+
+// ---------------------------------------------------------------- Botones y campos
+:root:root .mat-mdc-button-base {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+// Botón de texto: se lee como acción con un subrayado fino.
+:root:root .mat-mdc-button:not(:disabled) .mdc-button__label {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+:root:root .mat-mdc-button:not(:disabled):hover .mdc-button__label {
+  text-decoration-thickness: 2px;
+}
+
+// Desactivado: contorno punteado y gris, no solo gris.
+:root:root .mat-mdc-unelevated-button:disabled,
+:root:root .mat-mdc-outlined-button:disabled {
+  border: 1.5px dashed #8a8a8a;
+  background: transparent;
+  color: #6b6b6b;
+}
+
+// Campos con error: trazo doble y mensaje en negrita.
+:root:root .mat-form-field-invalid .mdc-notched-outline > * {
+  border-width: 2px;
+}
+
+:root:root .mat-mdc-form-field-error {
+  font-size: 0.875rem;
+
+  &::before {
+    content: '✕ ';
+    content: string.unquote("'✕ ' / ''");
+    font-weight: 800;
+  }
+}
+
+:root:root .mat-mdc-select-panel,
+:root:root .mat-mdc-autocomplete-panel {
+  border: 1px solid var(--tb-negro);
+}
+
+:root:root .mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  border: 1px solid var(--tb-papel);
+}
+
+// ---------------------------------------------------------------- Pantallas pequeñas
+@media (max-width: 599.98px) {
+  :root:root .filtros > *,
+  :root:root .filtros mat-form-field {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  // Botones de acción: ancho completo y fáciles de tocar.
+  :root:root .acciones {
+    align-items: stretch;
+  }
+
+  :root:root .acciones > .mat-mdc-button-base {
+    flex: 1 1 auto;
+  }
+
+  :root:root .cabecera {
+    align-items: flex-start;
+  }
+
+  // En tablas que se desplazan, cada celda en una línea: un código partido en dos no se lee.
+  :root:root :is(.tabla, .simple, .plano) :is(th, td) {
+    white-space: nowrap;
+  }
+
+  :root:root .formulario {
+    padding: 16px;
+    margin-inline: -4px;
+  }
+
+  // Las tablas largas se desplazan por dentro, no la página.
+  :root:root .tabla,
+  :root:root .simple,
+  :root:root .plano {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    // Sombras laterales que avisan que la tabla sigue hacia el lado.
+    background:
+      linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) left center / 40px 100% no-repeat local,
+      linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right center / 40px 100% no-repeat local,
+      linear-gradient(to right, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0)) left center / 14px 100% no-repeat scroll,
+      linear-gradient(to left, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0)) right center / 14px 100% no-repeat scroll;
+  }
+}
+
+// ---------------------------------------------------------------- Accesibilidad y entorno
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :root:root .estado,
+  :root:root .insignia {
+    border-color: CanvasText;
+  }
+}
+
+// ---------------------------------------------------------------- Impresión (comprobantes)
+@media print {
+  :root:root body {
+    background: #fff;
+    color: #000;
+  }
+
+  :root:root .pagina {
+    max-width: none;
+    padding: 0;
+  }
+
+  :root:root .cabecera {
+    border-bottom-color: #000;
+  }
+}
