@@ -91,6 +91,7 @@ const usuariosDef = [
 for (const [alias, rol, nombre, clienteId] of usuariosDef) {
   const r = await api('POST', '/usuarios', admin,
     { email: `${alias}@demo.trazaport.cl`, nombreCompleto: nombre, rol, clienteId, password: DEMO_PASSWORD });
+  if (r.status === 409) { ok(`${alias}@demo.trazaport.cl  ya existía: se conserva tal como está`); continue; }
   exige(r, `crear usuario ${alias}`);
   ok(`${alias}@demo.trazaport.cl  (${rol})`);
 }
