@@ -8,6 +8,7 @@ import http from 'k6/http';
 import { check, sleep } from 'k6';
 
 export const options = {
+  setupTimeout: '180s',
   vus: 10,
   duration: '2m',
   thresholds: {
